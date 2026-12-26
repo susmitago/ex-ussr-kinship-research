@@ -38,14 +38,16 @@ LATIN_HOMOGLYPHS = str.maketrans({
     "k": "к", "m": "м", "t": "т", "h": "н", "b": "в", "i": "и", "u": "и", "n": "п",
 })
 FOLD = (("ѣ", "е"), ("і", "и"), ("ї", "и"), ("є", "е"), ("ѳ", "ф"), ("ё", "е"),
-        ("й", "и"), ("ґ", "г"), ("ы", "и"), ("ъ", ""), ("ь", ""))
+        ("й", "и"), ("ґ", "г"), ("ы", "и"), ("ъ", ""), ("ь", ""),
+        # Church Slavonic letters kept in Greek names (Кѵриллъ, Ѳеѡдоръ), and Belarusian ў.
+        ("ѵ", "и"), ("ѷ", "и"), ("ѡ", "о"), ("ў", "у"))
 ADJ_ENDING = re.compile(r"(ск|цк)(ии|ая|ого|аго|ои|ою|ую|ие|их|ими|ому|ее|еи|а|и|е|о)$")
 LATIN_FOLD = (("ł", "l"), ("ß", "ss"), ("æ", "ae"), ("ø", "o"), ("œ", "oe"))
 LATIN_ADJ_ENDING = re.compile(r"(sk|ck|dzk)(iego|iej|iemu|ich|imi|im|ie|i|a|y|o)$")
 
 
 def normalize(text: str) -> str:
-    """Сводит написание к сравнимому виду: строчные, без ъ/ь, ѣ→е, і→и и т. п."""
+    """Сводит написание к сравнимому виду: строчные, без ъ/ь, ѣ→е, і→и, ѵ→и, ѡ→о и т. п."""
     text = unicodedata.normalize("NFKC", text).lower().translate(LATIN_HOMOGLYPHS)
     for old, new in FOLD:
         text = text.replace(old, new)

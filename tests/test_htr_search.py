@@ -52,6 +52,15 @@ class Normalization(unittest.TestCase):
         self.assertEqual(normalize("Сидорчукова Ганна Їжакова"), "сидорчуковаганнаижакова")
         self.assertEqual(normalize("Iванъ"), "иван")  # латинская I вместо кириллической
         self.assertEqual(normalize("Сидоровскій"), normalize("Сидоровский"))
+        self.assertEqual(normalize("Кѵріллъ"), normalize("Кирилл"))
+        self.assertEqual(normalize("Кѷпріанъ"), normalize("Киприан"))  # ижица с кендемой
+        self.assertEqual(normalize("ѲЕѠДОРЪ"), normalize("Феодор"))
+        self.assertEqual(normalize("Сідараў"), "сидарау")
+
+    def test_short_name_with_izhitsa_is_found_without_edits(self):
+        # Имя из четырёх букв сравнивается точно, поэтому пропавшая буква его скрывала.
+        self.assertEqual(default_edits(stem(normalize("Кир"))), 0)
+        self.assertEqual(substring_distance(normalize("Кир"), normalize("сынъ Кѵръ")), 0)
 
     def test_stem_removes_adjective_surname_endings(self):
         self.assertEqual(stem(normalize("Сидоровская")), "сидоровск")
